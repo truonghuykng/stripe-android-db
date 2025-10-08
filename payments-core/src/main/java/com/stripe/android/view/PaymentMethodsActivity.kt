@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.Bundle
 import android.text.method.LinkMovementMethod
 import android.text.util.Linkify
+import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
@@ -167,6 +168,7 @@ class PaymentMethodsActivity : AppCompatActivity() {
             }
 
             override fun onDeletePaymentMethodAction(paymentMethod: PaymentMethod) {
+                Log.d("HUNGMAI", "onDeletePaymentMethodAction")
                 deletePaymentMethodDialogFactory.create(paymentMethod).show()
             }
         }
