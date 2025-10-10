@@ -70,7 +70,8 @@ internal class PaymentOptionsAdapter(
     val paymentMethodDeleteListener:
         (paymentMethod: Item.SavedPaymentMethod) -> Unit,
     val addCardClickListener: () -> Unit,
-    val linkClickListener: () -> Unit
+    val linkClickListener: () -> Unit,
+    private val allowsRemovalOfLastSavedPaymentMethod: Boolean = true
 ) : RecyclerView.Adapter<PaymentOptionsAdapter.PaymentOptionViewHolder>() {
     @VisibleForTesting
     internal var items: List<Item> = emptyList()
@@ -79,6 +80,17 @@ internal class PaymentOptionsAdapter(
     private var savedSelection: SavedSelection? = null
 
     internal val selectedItem: Item? get() = items.getOrNull(selectedItemPosition)
+
+    /**
+     * Checks if the given payment method can be removed.
+     * Returns false if it's the last payment method and allowsRemovalOfLastSavedPaymentMethod is false.
+     */
+    private fun canRemovePaymentMethod(): Boolean {
+        if (allowsRemovalOfLastSavedPaymentMethod) return true
+        
+        val savedPaymentMethodCount = items.count { it is Item.SavedPaymentMethod }
+        return savedPaymentMethodCount > 1
+    }
 
     internal var isEnabled: Boolean by Delegates.observable(true) { _, oldValue, newValue ->
         if (oldValue != newValue) {
@@ -267,8 +279,10 @@ internal class PaymentOptionsAdapter(
                     parent,
                     width,
                     lpmRepository,
-                    ::onItemSelected
+                    ::onItemSelected,
+                    canRemovePaymentMethod = { canRemovePaymentMethod() }
                 ) { position ->
+                    Log.d("HUNG", "onCreateViewHolder: delete $position")
                     onItemSelected(
                         position = findInitialSelectedPosition(savedSelection),
                         isClick = false,
@@ -311,7 +325,8 @@ internal class PaymentOptionsAdapter(
         private val width: Dp,
         private val lpmRepository: LpmRepository,
         private val onRemoveListener: (Int) -> Unit,
-        private val onItemSelectedListener: ((Int, Boolean) -> Unit)
+        private val onItemSelectedListener: ((Int, Boolean) -> Unit),
+        private val canRemovePaymentMethod: () -> Boolean = { true }
     ) : PaymentOptionViewHolder(
         composeView
     ) {
@@ -320,13 +335,15 @@ internal class PaymentOptionsAdapter(
             width: Dp,
             lpmRepository: LpmRepository,
             onItemSelectedListener: ((Int, Boolean) -> Unit),
+            canRemovePaymentMethod: () -> Boolean = { true },
             onRemoveListener: (Int) -> Unit
         ) : this(
             composeView = ComposeView(parent.context),
             width = width,
             lpmRepository = lpmRepository,
             onRemoveListener = onRemoveListener,
-            onItemSelectedListener = onItemSelectedListener
+            onItemSelectedListener = onItemSelectedListener,
+            canRemovePaymentMethod = canRemovePaymentMethod
         )
 
         override fun bind(
@@ -361,9 +378,12 @@ internal class PaymentOptionsAdapter(
                         labelText = labelText,
                         removePmDialogTitle = removeTitle,
                         description = item.getDescription(itemView.resources),
-                        onRemoveListener = {
-                            Log.d("HUNG", "bind: onRemoveListener $position")
-                            onRemoveListener(position) },
+                        onRemoveListener = if (canRemovePaymentMethod()) {
+                            {
+                                Log.d("HUNG", "bind: onRemoveListener $position")
+                                onRemoveListener(position)
+                            }
+                        } else null,
                         onRemoveAccessibilityDescription =
                         savedPaymentMethod.getRemoveDescription(itemView.resources),
                         onItemSelectedListener = { onItemSelectedListener(position, true) }

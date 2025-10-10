@@ -141,7 +141,14 @@ class PaymentSheet internal constructor(
         /**
          * Describes the appearance of Payment Sheet.
          */
-        val appearance: Appearance = Appearance()
+        val appearance: Appearance = Appearance(),
+
+        /**
+         * If true, allows removal of the last saved payment method.
+         * If false, prevents users from deleting their last payment method.
+         * Defaults to true for backward compatibility.
+         */
+        val allowsRemovalOfLastSavedPaymentMethod: Boolean = true
     ) : Parcelable {
         /**
          * [Configuration] builder for cleaner object creation from Java.
@@ -155,6 +162,7 @@ class PaymentSheet internal constructor(
             private var defaultBillingDetails: BillingDetails? = null
             private var allowsDelayedPaymentMethods: Boolean = false
             private var appearance: Appearance = Appearance()
+            private var allowsRemovalOfLastSavedPaymentMethod: Boolean = true
 
             fun merchantDisplayName(merchantDisplayName: String) =
                 apply { this.merchantDisplayName = merchantDisplayName }
@@ -184,6 +192,9 @@ class PaymentSheet internal constructor(
             fun appearance(appearance: Appearance) =
                 apply { this.appearance = appearance }
 
+            fun allowsRemovalOfLastSavedPaymentMethod(allowsRemovalOfLastSavedPaymentMethod: Boolean) =
+                apply { this.allowsRemovalOfLastSavedPaymentMethod = allowsRemovalOfLastSavedPaymentMethod }
+
             fun build() = Configuration(
                 merchantDisplayName,
                 customer,
@@ -191,7 +202,8 @@ class PaymentSheet internal constructor(
                 primaryButtonColor,
                 defaultBillingDetails,
                 allowsDelayedPaymentMethods,
-                appearance
+                appearance,
+                allowsRemovalOfLastSavedPaymentMethod
             )
         }
     }
