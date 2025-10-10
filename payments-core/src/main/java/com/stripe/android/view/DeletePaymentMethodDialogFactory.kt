@@ -1,6 +1,7 @@
 package com.stripe.android.view
 
 import android.content.Context
+import android.util.Log
 import androidx.appcompat.app.AlertDialog
 import com.stripe.android.CustomerSession
 import com.stripe.android.R
@@ -20,6 +21,7 @@ internal class DeletePaymentMethodDialogFactory internal constructor(
         val message = paymentMethod.card?.let {
             cardDisplayTextFactory.createUnstyled(it)
         }
+        Log.d("HUNG", "DeletePaymentMethodDialogFactory create message = $message")
         return AlertDialog.Builder(context, R.style.AlertDialogStyle)
             .setTitle(R.string.delete_payment_method_prompt_title)
             .setMessage(message)
