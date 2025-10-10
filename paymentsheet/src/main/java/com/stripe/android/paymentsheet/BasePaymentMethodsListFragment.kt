@@ -1,6 +1,7 @@
 package com.stripe.android.paymentsheet
 
 import android.os.Bundle
+import android.util.Log
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
@@ -96,6 +97,7 @@ internal abstract class BasePaymentMethodsListFragment(
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        Log.d("HUNG", "onOptionsItemSelected: ${item.itemId}, $isEditing")
         return when (item.itemId) {
             R.id.edit -> {
                 isEditing = !isEditing
@@ -160,6 +162,7 @@ internal abstract class BasePaymentMethodsListFragment(
     }
 
     private fun deletePaymentMethod(item: PaymentOptionsAdapter.Item.SavedPaymentMethod) {
+        Log.d("HUNG", "deletePaymentMethod: ${item.paymentMethod.id}")
         adapter.removeItem(item)
         sheetViewModel.removePaymentMethod(item.paymentMethod)
     }

@@ -2,6 +2,7 @@ package com.stripe.android.paymentsheet
 
 import android.annotation.SuppressLint
 import android.content.res.Resources
+import android.util.Log
 import android.view.ViewGroup
 import androidx.annotation.DrawableRes
 import androidx.annotation.VisibleForTesting
@@ -360,7 +361,9 @@ internal class PaymentOptionsAdapter(
                         labelText = labelText,
                         removePmDialogTitle = removeTitle,
                         description = item.getDescription(itemView.resources),
-                        onRemoveListener = { onRemoveListener(position) },
+                        onRemoveListener = {
+                            Log.d("HUNG", "bind: onRemoveListener $position")
+                            onRemoveListener(position) },
                         onRemoveAccessibilityDescription =
                         savedPaymentMethod.getRemoveDescription(itemView.resources),
                         onItemSelectedListener = { onItemSelectedListener(position, true) }
