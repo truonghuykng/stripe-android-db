@@ -417,6 +417,12 @@ class PaymentSheet internal constructor(
          */
         val billingDetailsCollectionConfiguration: BillingDetailsCollectionConfiguration =
             BillingDetailsCollectionConfiguration(),
+
+        /**
+         * Whether the user can remove their last saved payment method.
+         * The default value is `true`.
+         */
+        val allowsRemovalOfLastSavedPaymentMethod: Boolean = true,
     ) : Parcelable {
         /**
          * [Configuration] builder for cleaner object creation from Java.
@@ -433,6 +439,9 @@ class PaymentSheet internal constructor(
             private var allowsDelayedPaymentMethods: Boolean = false
             private var allowsPaymentMethodsRequiringShippingAddress: Boolean = false
             private var appearance: Appearance = Appearance()
+            private var primaryButtonLabel: String? = null
+            private var allowsRemovalOfLastSavedPaymentMethod: Boolean = true
+
             private var billingDetailsCollectionConfiguration =
                 BillingDetailsCollectionConfiguration()
 
@@ -444,6 +453,9 @@ class PaymentSheet internal constructor(
 
             fun googlePay(googlePay: GooglePayConfiguration?) =
                 apply { this.googlePay = googlePay }
+
+            fun allowsRemovalOfLastSavedPaymentMethod(allowsRemovalOfLastSavedPaymentMethod: Boolean) =
+                apply { this.allowsRemovalOfLastSavedPaymentMethod = allowsRemovalOfLastSavedPaymentMethod }
 
             @Deprecated(
                 message = "Use Appearance parameter to customize primary button color",
@@ -474,6 +486,9 @@ class PaymentSheet internal constructor(
             fun appearance(appearance: Appearance) =
                 apply { this.appearance = appearance }
 
+            fun primaryButtonLabel(primaryButtonLabel: String?) = 
+                apply { this.primaryButtonLabel = primaryButtonLabel }
+
             fun billingDetailsCollectionConfiguration(
                 billingDetailsCollectionConfiguration: BillingDetailsCollectionConfiguration
             ) = apply {
@@ -490,7 +505,9 @@ class PaymentSheet internal constructor(
                 allowsDelayedPaymentMethods,
                 allowsPaymentMethodsRequiringShippingAddress,
                 appearance,
-                billingDetailsCollectionConfiguration = billingDetailsCollectionConfiguration,
+                primaryButtonLabel,
+                billingDetailsCollectionConfiguration,
+                allowsRemovalOfLastSavedPaymentMethod,
             )
         }
     }
