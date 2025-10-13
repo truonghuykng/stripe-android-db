@@ -144,11 +144,11 @@ class PaymentSheet internal constructor(
         val appearance: Appearance = Appearance(),
 
         /**
-         * If true, allows removal of the last saved payment method.
-         * If false, prevents users from deleting their last payment method.
+         * If true, allows users to delete saved payment methods.
+         * If false, prevents users from deleting any payment methods.
          * Defaults to true for backward compatibility.
          */
-        val allowsRemovalOfLastSavedPaymentMethod: Boolean = true
+        val allowsRemovalOfSavedPaymentMethods: Boolean = true
     ) : Parcelable {
         /**
          * [Configuration] builder for cleaner object creation from Java.
@@ -162,7 +162,7 @@ class PaymentSheet internal constructor(
             private var defaultBillingDetails: BillingDetails? = null
             private var allowsDelayedPaymentMethods: Boolean = false
             private var appearance: Appearance = Appearance()
-            private var allowsRemovalOfLastSavedPaymentMethod: Boolean = true
+            private var allowsRemovalOfSavedPaymentMethods: Boolean = true
 
             fun merchantDisplayName(merchantDisplayName: String) =
                 apply { this.merchantDisplayName = merchantDisplayName }
@@ -192,8 +192,8 @@ class PaymentSheet internal constructor(
             fun appearance(appearance: Appearance) =
                 apply { this.appearance = appearance }
 
-            fun allowsRemovalOfLastSavedPaymentMethod(allowsRemovalOfLastSavedPaymentMethod: Boolean) =
-                apply { this.allowsRemovalOfLastSavedPaymentMethod = allowsRemovalOfLastSavedPaymentMethod }
+            fun allowsRemovalOfSavedPaymentMethods(allowsRemovalOfSavedPaymentMethods: Boolean) =
+                apply { this.allowsRemovalOfSavedPaymentMethods = allowsRemovalOfSavedPaymentMethods }
 
             fun build() = Configuration(
                 merchantDisplayName,
@@ -203,7 +203,7 @@ class PaymentSheet internal constructor(
                 defaultBillingDetails,
                 allowsDelayedPaymentMethods,
                 appearance,
-                allowsRemovalOfLastSavedPaymentMethod
+                allowsRemovalOfSavedPaymentMethods
             )
         }
     }
