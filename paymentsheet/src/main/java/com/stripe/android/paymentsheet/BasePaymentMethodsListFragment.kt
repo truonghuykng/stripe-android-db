@@ -134,7 +134,8 @@ internal abstract class BasePaymentMethodsListFragment(
             paymentMethodDeleteListener = ::deletePaymentMethod,
             addCardClickListener = ::transitionToAddPaymentMethod,
             linkClickListener = sheetViewModel::launchLink,
-            allowsRemovalOfSavedPaymentMethods = sheetViewModel.config?.allowsRemovalOfSavedPaymentMethods ?: true
+            allowsRemovalOfSavedPaymentMethods = sheetViewModel.config?.allowsRemovalOfSavedPaymentMethods ?: true,
+            allowsRemovalOfLastSavedPaymentMethod = sheetViewModel.config?.allowsRemovalOfLastSavedPaymentMethod ?: true
         ).also {
             viewBinding.recycler.adapter = it
         }

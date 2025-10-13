@@ -71,7 +71,8 @@ internal class PaymentOptionsAdapter(
         (paymentMethod: Item.SavedPaymentMethod) -> Unit,
     val addCardClickListener: () -> Unit,
     val linkClickListener: () -> Unit,
-    private val allowsRemovalOfSavedPaymentMethods: Boolean = true
+    private val allowsRemovalOfSavedPaymentMethods: Boolean = true,
+    private val allowsRemovalOfLastSavedPaymentMethod: Boolean = true
 ) : RecyclerView.Adapter<PaymentOptionsAdapter.PaymentOptionViewHolder>() {
     @VisibleForTesting
     internal var items: List<Item> = emptyList()
@@ -83,10 +84,20 @@ internal class PaymentOptionsAdapter(
 
     /**
      * Checks if payment methods can be removed.
-     * Returns the value of allowsRemovalOfSavedPaymentMethods configuration.
+     * First checks if removal is allowed at all, then checks if it's the last payment method.
      */
     private fun canRemovePaymentMethod(): Boolean {
-        return allowsRemovalOfSavedPaymentMethods
+        // If removal is completely disabled, return false
+        if (!allowsRemovalOfSavedPaymentMethods) return false
+        
+        // If removal of last payment method is disabled, check count
+        if (!allowsRemovalOfLastSavedPaymentMethod) {
+            val savedPaymentMethodCount = items.count { it is Item.SavedPaymentMethod }
+            return savedPaymentMethodCount > 1
+        }
+        
+        // Both flags are true, allow removal
+        return true
     }
 
     internal var isEnabled: Boolean by Delegates.observable(true) { _, oldValue, newValue ->
