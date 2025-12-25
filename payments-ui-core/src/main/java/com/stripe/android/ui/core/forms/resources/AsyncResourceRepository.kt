@@ -24,22 +24,14 @@ class AsyncResourceRepository @Inject constructor(
     @IOContext private val workContext: CoroutineContext,
     private val locale: Locale?
 ) : ResourceRepository {
-    private lateinit var lpmRepository: LpmRepository
-    private lateinit var addressRepository: AddressFieldElementRepository
+    // Initialize synchronously to avoid race conditions when accessing these repositories
+    private val lpmRepository: LpmRepository = LpmRepository(resources)
+    private val addressRepository: AddressFieldElementRepository = AddressFieldElementRepository(resources)
 
     private val loadingJobs: MutableList<Job> = mutableListOf()
 
     init {
-        loadingJobs.add(
-            CoroutineScope(workContext).launch {
-                lpmRepository = LpmRepository(resources)
-            }
-        )
-        loadingJobs.add(
-            CoroutineScope(workContext).launch {
-                addressRepository = AddressFieldElementRepository(resources)
-            }
-        )
+        // Only load countries asynchronously as they require sorting and locale processing
         loadingJobs.add(
             CoroutineScope(workContext).launch {
                 // Countries are also used outside of payment sheet.
