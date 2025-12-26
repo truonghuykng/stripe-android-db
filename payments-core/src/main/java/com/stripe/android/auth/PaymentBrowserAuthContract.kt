@@ -97,7 +97,7 @@ internal class PaymentBrowserAuthContract :
             parcel.readString() ?: "",
             parcel.readString() ?: "",
             parcel.readString(),
-            true,
+            parcel.readByte() != 0.toByte(),
             parcel.readParcelable(StripeToolbarCustomization::class.java.classLoader),
             parcel.readString(),
             parcel.readByte() != 0.toByte(),
