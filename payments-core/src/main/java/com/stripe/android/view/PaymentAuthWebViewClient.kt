@@ -2,6 +2,7 @@ package com.stripe.android.view
 
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
 import android.webkit.URLUtil
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -53,6 +54,7 @@ internal class PaymentAuthWebViewClient(
         request: WebResourceRequest
     ): Boolean {
         val url = request.url
+        Log.d("STRIPE", "PaymentAuthWebViewClient#shouldOverrideUrlLoading(): $url")
         logger.debug("PaymentAuthWebViewClient#shouldOverrideUrlLoading(): $url")
         updateCompletionUrl(url)
 

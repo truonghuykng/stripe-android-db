@@ -3,6 +3,7 @@ package com.stripe.android.view
 import android.annotation.SuppressLint
 import android.content.Context
 import android.util.AttributeSet
+import android.webkit.WebSettings
 import android.webkit.WebView
 import com.stripe.android.core.networking.RequestHeadersFactory
 import com.stripe.android.view.PaymentAuthWebViewClient.Companion.BLANK_PAGE
@@ -43,7 +44,11 @@ internal class PaymentAuthWebView @JvmOverloads constructor(
         val sdkUserAgent = RequestHeadersFactory.getUserAgent()
         settings.userAgentString = "${settings.userAgentString.orEmpty()} [$sdkUserAgent]"
         settings.javaScriptEnabled = true
-        settings.allowContentAccess = false
         settings.domStorageEnabled = true
+        settings.allowFileAccess = true
+        settings.allowContentAccess = true
+        settings.setSupportMultipleWindows(true)
+        settings.javaScriptCanOpenWindowsAutomatically = true
+        settings.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
     }
 }
