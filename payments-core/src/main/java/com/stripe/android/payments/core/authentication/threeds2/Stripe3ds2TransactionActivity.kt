@@ -2,7 +2,9 @@ package com.stripe.android.payments.core.authentication.threeds2
 
 import android.app.Activity
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.viewModels
 import androidx.annotation.VisibleForTesting
 import androidx.appcompat.app.AppCompatActivity
@@ -129,6 +131,9 @@ internal class Stripe3ds2TransactionActivity : AppCompatActivity() {
                 }
             }
         }
+
+        Log.d("3ds2TransactionActivity", "onCreate completed")
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
     }
 
     private fun finishWithResult(
