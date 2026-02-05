@@ -38,7 +38,7 @@ internal class PaymentLauncherConfirmationActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         Log.d("PaymentLauncher", "PaymentLauncherConfirmationActivity onCreate and force landscape")
-        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
 
         disableAnimations()
 
