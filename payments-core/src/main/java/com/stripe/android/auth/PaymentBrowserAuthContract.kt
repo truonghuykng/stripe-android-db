@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Parcel
 import android.os.Parcelable
+import android.util.Log
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.core.os.bundleOf
 import com.stripe.android.payments.DefaultReturnUrl
@@ -25,8 +26,11 @@ internal class PaymentBrowserAuthContract :
         input: Args
     ): Intent {
         val defaultReturnUrl = DefaultReturnUrl.create(context)
-        val shouldUseBrowser =
-            input.hasDefaultReturnUrl(defaultReturnUrl) || input.isInstantApp
+        val shouldUseBrowser = false
+
+        Log.d("PaymentBrowser",
+            "Using PaymentAuthWebViewActivity for authentication."
+        )
 
         val statusBarColor = when (context) {
             is Activity -> context.window?.statusBarColor
