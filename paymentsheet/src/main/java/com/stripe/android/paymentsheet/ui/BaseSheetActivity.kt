@@ -185,6 +185,7 @@ internal abstract class BaseSheetActivity<ResultType> : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
         viewModel.unregisterFromActivity()
+        keyboardController.cleanup()
     }
 
     protected fun closeSheet(
