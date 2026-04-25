@@ -327,7 +327,14 @@ internal abstract class BaseSheetActivity<ResultType> : AppCompatActivity() {
         if (!isProcessing) {
             // Handle taps outside of bottom sheet
             rootView.setOnClickListener {
-                viewModel.onUserCancel()
+                // If keyboard is visible, hide it first to improve UX
+                // This allows users to see the submit button in landscape mode
+                // Second tap will dismiss the sheet
+                if (keyboardController.isKeyboardVisible) {
+                    keyboardController.hide()
+                } else {
+                    viewModel.onUserCancel()
+                }
             }
         } else {
             rootView.setOnClickListener(null)

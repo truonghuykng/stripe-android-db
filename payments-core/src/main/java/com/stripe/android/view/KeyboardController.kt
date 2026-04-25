@@ -13,6 +13,13 @@ class KeyboardController(
         activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
 
     /**
+     * Check if virtual keyboard is currently visible
+     */
+    @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP) // For paymentsheet
+    val isKeyboardVisible: Boolean
+        get() = inputMethodManager.isAcceptingText
+
+    /**
      * Hide virtual keyboard
      */
     @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP) // For paymentsheet
