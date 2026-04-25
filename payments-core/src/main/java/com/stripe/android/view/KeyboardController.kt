@@ -15,8 +15,8 @@ class KeyboardController(
     /**
      * Check if virtual keyboard is currently visible
      */
-    @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP) // For paymentsheet
     val isKeyboardVisible: Boolean
+        @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP) // For paymentsheet
         get() = inputMethodManager.isAcceptingText
 
     /**
