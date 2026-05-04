@@ -348,6 +348,48 @@ internal abstract class BaseSheetActivity<ResultType> : AppCompatActivity() {
         onBackPressed()
     }
 
+    /**
+     * Setup scroll indicators to help users know they can scroll down to see more content.
+     * This includes:
+     * - Vertical scrollbar (always visible)
+     * - Fade edge effect at bottom
+     * - Monitoring keyboard visibility to check scrollability
+     */
+    private fun setupScrollIndicators() {
+        // Enable vertical scrollbar permanently (non-fading)
+        scrollView.isVerticalScrollBarEnabled = true
+        scrollView.scrollBarStyle = View.SCROLLBARS_INSIDE_OVERLAY
+        
+        // Monitor keyboard visibility to check if content is scrollable
+        keyboardController.setKeyboardVisibilityListener(
+            listener = object : KeyboardController.OnKeyboardVisibilityListener {
+                override fun onKeyboardVisibilityChanged(isVisible: Boolean) {
+                    // When keyboard appears, check if we need to show scroll indicators
+                    scrollView.post {
+                        updateScrollIndicatorVisibility()
+                    }
+                }
+            }
+        )
+        
+        // Check scrollability when content changes
+        scrollView.viewTreeObserver.addOnGlobalLayoutListener {
+            updateScrollIndicatorVisibility()
+        }
+    }
+
+    /**
+     * Update scroll indicator visibility based on whether content is scrollable
+     */
+    private fun updateScrollIndicatorVisibility() {
+        val child = scrollView.getChildAt(0)
+        val isScrollable = child != null && child.height > scrollView.height
+        
+        // Scrollbar is always enabled, but we can add visual feedback
+        // The fade edge automatically shows when content is scrollable
+        scrollView.isVerticalFadingEdgeEnabled = isScrollable
+    }
+
     private fun setSheetWidthForTablets() {
         if (!resources.getBoolean(R.bool.isTablet)) {
             return

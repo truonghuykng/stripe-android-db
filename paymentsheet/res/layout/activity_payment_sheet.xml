@@ -60,7 +60,13 @@
         <ScrollView
             android:id="@+id/scroll_view"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:scrollbars="vertical"
+            android:fadeScrollbars="false"
+            android:scrollbarThumbVertical="@drawable/stripe_paymentsheet_scrollbar_thumb"
+            android:scrollbarSize="4dp"
+            android:requiresFadingEdge="vertical"
+            android:fadingEdgeLength="24dp">
 
             <LinearLayout
                 android:id="@+id/fragment_container_parent"
