@@ -64,7 +64,7 @@
             android:scrollbars="vertical"
             android:fadeScrollbars="false"
             android:scrollbarThumbVertical="@drawable/stripe_paymentsheet_scrollbar_thumb"
-            android:scrollbarSize="4dp"
+            android:scrollbarSize="8dp"
             android:requiresFadingEdge="vertical"
             android:fadingEdgeLength="24dp">
 
