@@ -7,11 +7,13 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Icon
+import androidx.compose.material.LocalTextStyle
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.TextField
 import androidx.compose.material.TextFieldDefaults
@@ -25,6 +27,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.KeyEventType
@@ -39,6 +43,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.stripe.android.ui.core.R
 import com.stripe.android.ui.core.paymentsColors
 import kotlinx.coroutines.delay
@@ -98,9 +103,24 @@ fun TextField(
     modifier: Modifier = Modifier,
     onTextStateChanged: (TextFieldState?) -> Unit = {},
     nextFocusDirection: FocusDirection = FocusDirection.Next,
-    previousFocusDirection: FocusDirection = FocusDirection.Previous
+    previousFocusDirection: FocusDirection = FocusDirection.Previous,
+    focusRequester: FocusRequester? = null,
+    nextFocusRequester: FocusRequester? = null
 ) {
     val focusManager = LocalFocusManager.current
+
+    // Advance focus to an explicit target field when provided (deterministic across
+    // orientations); otherwise fall back to the geometric focus search. This keeps the
+    // card number -> expiry -> cvc order reliable even in landscape where the full-width
+    // card number field sits above a two-field row.
+    val advanceFocus: () -> Unit = {
+        val movedByRequester = nextFocusRequester?.let {
+            runCatching { it.requestFocus() }.isSuccess
+        } ?: false
+        if (!movedByRequester) {
+            focusManager.moveFocus(nextFocusDirection)
+        }
+    }
     val value by textFieldController.fieldValue.collectAsState("")
     val trailingIcon by textFieldController.trailingIcon.collectAsState(null)
     val shouldShowError by textFieldController.visibleError.collectAsState(false)
@@ -122,7 +142,7 @@ fun TextField(
     @Suppress("UNUSED_VALUE")
     processedIsFull = if (fieldState == TextFieldStateConstants.Valid.Full) {
         if (!processedIsFull) {
-            focusManager.moveFocus(nextFocusDirection)
+            advanceFocus()
         }
         true
     } else {
@@ -140,6 +160,8 @@ fun TextField(
         },
         modifier = modifier
             .fillMaxWidth()
+            .heightIn(min = 60.dp)
+            .then(focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier)
             .onPreviewKeyEvent { event ->
                 if (event.type == KeyEventType.KeyDown &&
                     event.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_DEL &&
@@ -194,6 +216,7 @@ fun TextField(
             }
         },
         isError = shouldShowError,
+        textStyle = LocalTextStyle.current.copy(fontSize = 18.sp),
         visualTransformation = textFieldController.visualTransformation,
         keyboardOptions = KeyboardOptions(
             keyboardType = textFieldController.keyboardType,
@@ -202,7 +225,7 @@ fun TextField(
         ),
         keyboardActions = KeyboardActions(
             onNext = {
-                focusManager.moveFocus(nextFocusDirection)
+                advanceFocus()
             },
             onDone = {
                 focusManager.clearFocus(true)

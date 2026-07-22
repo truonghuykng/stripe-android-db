@@ -12,6 +12,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
 import com.stripe.android.ui.core.paymentsColors
@@ -22,7 +23,8 @@ internal fun RowElementUI(
     enabled: Boolean,
     controller: RowController,
     hiddenIdentifiers: List<IdentifierSpec>,
-    lastTextFieldIdentifier: IdentifierSpec?
+    lastTextFieldIdentifier: IdentifierSpec?,
+    firstFieldFocusRequester: FocusRequester? = null
 ) {
     val visibleFields = controller.fields.filter { !hiddenIdentifiers.contains(it.identifier) }
     val dividerHeight = remember { mutableStateOf(0.dp) }
@@ -55,7 +57,8 @@ internal fun RowElementUI(
                                 (it.height / Resources.getSystem().displayMetrics.density).dp
                         },
                     nextFocusDirection = nextFocusDirection,
-                    previousFocusDirection = previousFocusDirection
+                    previousFocusDirection = previousFocusDirection,
+                    focusRequester = if (index == 0) firstFieldFocusRequester else null
                 )
 
                 if (index != visibleFields.lastIndex) {

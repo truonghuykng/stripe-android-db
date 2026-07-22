@@ -3,6 +3,7 @@ package com.stripe.android.ui.core.elements
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.text.input.ImeAction
 
 @Composable
@@ -13,7 +14,10 @@ internal fun SectionFieldElementUI(
     hiddenIdentifiers: List<IdentifierSpec>? = null,
     lastTextFieldIdentifier: IdentifierSpec?,
     nextFocusDirection: FocusDirection = FocusDirection.Down,
-    previousFocusDirection: FocusDirection = FocusDirection.Up
+    previousFocusDirection: FocusDirection = FocusDirection.Up,
+    focusRequester: FocusRequester? = null,
+    nextFocusRequester: FocusRequester? = null,
+    rowFirstFieldFocusRequester: FocusRequester? = null
 ) {
     if (hiddenIdentifiers?.contains(field.identifier) == false) {
         when (val controller = field.sectionFieldErrorController()) {
@@ -28,7 +32,9 @@ internal fun SectionFieldElementUI(
                     },
                     modifier = modifier,
                     nextFocusDirection = nextFocusDirection,
-                    previousFocusDirection = previousFocusDirection
+                    previousFocusDirection = previousFocusDirection,
+                    focusRequester = focusRequester,
+                    nextFocusRequester = nextFocusRequester
                 )
             }
             is DropdownFieldController -> {
@@ -50,7 +56,8 @@ internal fun SectionFieldElementUI(
                     enabled,
                     controller,
                     hiddenIdentifiers,
-                    lastTextFieldIdentifier
+                    lastTextFieldIdentifier,
+                    firstFieldFocusRequester = rowFirstFieldFocusRequester
                 )
             }
             is CardDetailsController -> {

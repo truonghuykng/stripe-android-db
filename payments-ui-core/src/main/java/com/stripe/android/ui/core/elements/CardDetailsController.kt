@@ -46,13 +46,14 @@ internal class CardDetailsController constructor(
     )
 
     private val rowFields = listOf(expirationDateElement, cvcElement)
+    val rowElement = RowElement(
+        IdentifierSpec.Generic("row_" + UUID.randomUUID().leastSignificantBits),
+        rowFields,
+        RowController(rowFields)
+    )
     val fields = listOf(
         numberElement,
-        RowElement(
-            IdentifierSpec.Generic("row_" + UUID.randomUUID().leastSignificantBits),
-            rowFields,
-            RowController(rowFields)
-        )
+        rowElement
     )
 
     override val error = combine(
