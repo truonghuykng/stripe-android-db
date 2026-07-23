@@ -14,6 +14,7 @@
         android:animateLayoutChanges="true"
         android:orientation="vertical"
         android:background="?colorSurface"
+        app:behavior_maxWidth="@dimen/stripe_paymentsheet_bottom_sheet_max_width"
         app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
 
         <!-- This empty ComposeView is used to open a LinkVerificationDialog when needed -->

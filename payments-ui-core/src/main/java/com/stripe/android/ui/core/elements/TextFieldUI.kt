@@ -160,7 +160,7 @@ fun TextField(
         },
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 60.dp)
+            .heightIn(min = 72.dp)
             .then(focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier)
             .onPreviewKeyEvent { event ->
                 if (event.type == KeyEventType.KeyDown &&

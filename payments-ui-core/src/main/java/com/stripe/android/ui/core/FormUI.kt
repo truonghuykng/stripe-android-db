@@ -1,6 +1,7 @@
 package com.stripe.android.ui.core
 
 import androidx.annotation.RestrictTo
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -8,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.stripe.android.ui.core.elements.AffirmElementUI
 import com.stripe.android.ui.core.elements.AffirmHeaderElement
 import com.stripe.android.ui.core.elements.AfterpayClearpayElementUI
@@ -48,7 +50,8 @@ fun FormUI(
     val lastTextFieldIdentifier by lastTextFieldIdentifierFlow.collectAsState(null)
 
     Column(
-        modifier = Modifier.fillMaxWidth(1f)
+        modifier = Modifier.fillMaxWidth(1f),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         elements?.let {
             it.forEachIndexed { _, element ->
