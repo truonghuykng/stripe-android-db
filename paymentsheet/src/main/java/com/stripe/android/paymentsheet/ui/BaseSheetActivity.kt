@@ -98,6 +98,11 @@ internal abstract class BaseSheetActivity<ResultType> : AppCompatActivity() {
             }
         }
 
+        // Material caps modal bottom sheets at 640dp by default, leaving large side margins
+        // in landscape. Widen the sheet so it uses more of the available width.
+        bottomSheetBehavior.maxWidth =
+            resources.getDimensionPixelSize(R.dimen.stripe_paymentsheet_bottom_sheet_max_width)
+
         bottomSheetController.setup()
 
         bottomSheetController.shouldFinish.observe(this) { shouldFinish ->
