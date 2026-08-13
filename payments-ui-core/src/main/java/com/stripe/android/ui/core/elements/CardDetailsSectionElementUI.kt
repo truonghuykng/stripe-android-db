@@ -20,7 +20,8 @@ import com.stripe.android.ui.core.cardscan.CardScanActivity
 fun CardDetailsSectionElementUI(
     enabled: Boolean,
     controller: CardDetailsSectionController,
-    hiddenIdentifiers: List<IdentifierSpec>?
+    hiddenIdentifiers: List<IdentifierSpec>?,
+    lastTextFieldIdentifier: IdentifierSpec? = null
 ) {
     Row(
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -57,6 +58,6 @@ fun CardDetailsSectionElementUI(
             )
         ),
         hiddenIdentifiers ?: emptyList(),
-        IdentifierSpec.Generic("card_details")
+        lastTextFieldIdentifier
     )
 }

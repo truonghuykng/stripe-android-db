@@ -25,6 +25,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
@@ -35,6 +36,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -95,6 +97,7 @@ fun TextFieldSection(
  * attribute of [textFieldController] is also taken into account to decide if the UI should be
  * enabled.
  */
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun TextField(
     textFieldController: TextFieldController,
@@ -108,17 +111,24 @@ fun TextField(
     nextFocusRequester: FocusRequester? = null
 ) {
     val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
 
     // Advance focus to an explicit target field when provided (deterministic across
     // orientations); otherwise fall back to the geometric focus search. This keeps the
     // card number -> expiry -> cvc order reliable even in landscape where the full-width
     // card number field sits above a two-field row.
+    //
+    // If neither an explicit target nor a geometric target exists (e.g. this is actually
+    // the last field but was given ImeAction.Next, or there's simply nothing focusable
+    // below it), treat it like Done instead of silently doing nothing: drop focus and
+    // dismiss the keyboard so the user sees a visible response.
     val advanceFocus: () -> Unit = {
         val movedByRequester = nextFocusRequester?.let {
             runCatching { it.requestFocus() }.isSuccess
         } ?: false
-        if (!movedByRequester) {
-            focusManager.moveFocus(nextFocusDirection)
+        if (!movedByRequester && !focusManager.moveFocus(nextFocusDirection)) {
+            focusManager.clearFocus(true)
+            keyboardController?.hide()
         }
     }
     val value by textFieldController.fieldValue.collectAsState("")
@@ -229,6 +239,7 @@ fun TextField(
             },
             onDone = {
                 focusManager.clearFocus(true)
+                keyboardController?.hide()
             }
         ),
         singleLine = true,
